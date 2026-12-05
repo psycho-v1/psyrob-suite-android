@@ -1,0 +1,626 @@
+{
+ "version": 1,
+ "updated": "2026-12-05",
+ "disclaimer": "PSYROB is a public test network. Testnet PSY and M-PSY have no real-world value. Losing a wallet is permanent. Only use the official links in this guide.",
+ "facts": [
+  [
+   "Network",
+   "PSYROB, a CPU-mined block-DAG test network with on-chain NGO governance"
+  ],
+  [
+   "Chain ID",
+   "87870"
+  ],
+  [
+   "Coin",
+   "PSY (testnet only, no real value)"
+  ],
+  [
+   "Consensus",
+   "GHOSTDAG ordering (k = 18), about 10 second blocks, up to 10 parents; parallel blocks are merged"
+  ],
+  [
+   "Mining",
+   "Argon2d proof-of-work, 32 MiB per attempt; every attempt is signed by the miner's wallet"
+  ],
+  [
+   "Maximum supply",
+   "1,000,000,000 PSY"
+  ],
+  [
+   "Split",
+   "36% miners · 36% elected NGOs · 12% team (fixed vesting) · 16% community / treasury"
+  ],
+  [
+   "Launch",
+   "No presale, no airdrop: PSY is earned by mining"
+  ],
+  [
+   "NGO seats",
+   "100 seats, one-year terms"
+  ],
+  [
+   "Finality committee",
+   "21 members: 6 NGO seats and 15 miner seats"
+  ],
+  [
+   "RPC",
+   "https://rpc.psyrob.com"
+  ]
+ ],
+ "links": [
+  [
+   "Website",
+   "https://psyrob.com"
+  ],
+  [
+   "Explorer",
+   "https://explorer.psyrob.com"
+  ],
+  [
+   "Telegram group",
+   "https://t.me/psyrobnetwork"
+  ],
+  [
+   "M-PSY bot",
+   "https://t.me/mini_psy_bot"
+  ],
+  [
+   "X / Twitter",
+   "https://x.com/psyrobnetwork"
+  ],
+  [
+   "RPC",
+   "https://rpc.psyrob.com"
+  ]
+ ],
+ "sections": [
+  {
+   "id": "start",
+   "title": "Getting started",
+   "icon": "info",
+   "summary": "What PSYROB is and how this app fits in",
+   "blocks": [
+    {
+     "p": "PSYROB is a test network where people mine the coin PSY with their phone or computer CPU, and where NGOs (Non-Governmental Organisations, such as charities) are elected on-chain to receive a share of all new coins."
+    },
+    {
+     "p": "PSYROB Suite is three things in one app: a wallet for PSY, a PSY miner, and the Take part tab where you register, vote and vouch. Everything you sign is shown to you first."
+    },
+    {
+     "h": "First steps"
+    },
+    {
+     "steps": [
+      "Create a new wallet, or restore one with its recovery phrase.",
+      "Write the recovery phrase on paper and keep it offline. Never type it into a website or chat.",
+      "Set an app password and, if you like, unlock with your fingerprint, face or phone screen lock.",
+      "Open the Mine tab and start mining to earn your first PSY.",
+      "Open Take part to register as a miner, vote for NGOs and vouch."
+     ]
+    },
+    {
+     "p": "When you set up the app you choose Wallet only, Wallet + Mining, or Non-Governmental Organisation (NGO). Change it any time in Settings → App setup; your wallet stays the same."
+    },
+    {
+     "note": "Testnet PSY has no value. The network may be reset when a new version launches."
+    },
+    {
+     "link": {
+      "label": "Official website",
+      "url": "https://psyrob.com"
+     }
+    },
+    {
+     "link": {
+      "label": "Explorer",
+      "url": "https://explorer.psyrob.com"
+     }
+    }
+   ]
+  },
+  {
+   "id": "users",
+   "title": "For users",
+   "icon": "users",
+   "summary": "Wallet, balances, voting, elections and safety",
+   "blocks": [
+    {
+     "h": "Your wallet and balances"
+    },
+    {
+     "p": "The Wallet tab shows your PSY and tokens on the PSYROB network (chain 87870). Tap Receive to see your address and QR code, Send to pay someone, and Activity for your history."
+    },
+    {
+     "p": "You can see any address on the explorer: open your account there from Take part → More on the explorer → Full details of my account, or search your address on the explorer's home page."
+    },
+    {
+     "link": {
+      "label": "Explorer accounts",
+      "url": "https://explorer.psyrob.com/account"
+     }
+    },
+    {
+     "p": "Using another wallet such as MetaMask? Add the network with chain ID 87870, currency PSY and RPC https://rpc.psyrob.com."
+    },
+    {
+     "h": "How voting works"
+    },
+    {
+     "p": "Your voting weight is the PSY you lock in the vote escrow. A ballot counts up to your average locked PSY over the last 30 days, so lock early. Locked PSY stays locked until the ballots you used it in close; then you can unlock it again."
+    },
+    {
+     "steps": [
+      "Open Take part and choose User / miner.",
+      "Step 2: enter an amount and tap Lock.",
+      "Step 3: when an NGO election round is open, tick every NGO you trust and tap Vote. Each NGO you approve gets your full weight.",
+      "After the round closes, unlock your PSY in step 2 if you need it."
+     ]
+    },
+    {
+     "p": "Network proposals (DAO votes on rules and treasury spending) are on the explorer's governance pages."
+    },
+    {
+     "link": {
+      "label": "NGO election",
+      "url": "https://explorer.psyrob.com/election"
+     }
+    },
+    {
+     "link": {
+      "label": "Election rounds",
+      "url": "https://explorer.psyrob.com/election-rounds"
+     }
+    },
+    {
+     "link": {
+      "label": "Governance proposals",
+      "url": "https://explorer.psyrob.com/governance"
+     }
+    },
+    {
+     "link": {
+      "label": "Proposals",
+      "url": "https://explorer.psyrob.com/proposals"
+     }
+    },
+    {
+     "h": "Checking the network"
+    },
+    {
+     "bullets": [
+      "NGO elections and seats: Election and NGOs pages.",
+      "Finality: the Committee page shows which checkpoints are final and who signs them.",
+      "Network health: Network and Metrics pages show blocks per second, hash rate and nodes.",
+      "Transactions, blocks and the DAG: Txs, Blocks and DAG pages."
+     ]
+    },
+    {
+     "link": {
+      "label": "NGOs",
+      "url": "https://explorer.psyrob.com/ngos"
+     }
+    },
+    {
+     "link": {
+      "label": "Finality committee",
+      "url": "https://explorer.psyrob.com/committee"
+     }
+    },
+    {
+     "link": {
+      "label": "Network health",
+      "url": "https://explorer.psyrob.com/network"
+     }
+    },
+    {
+     "link": {
+      "label": "Metrics",
+      "url": "https://explorer.psyrob.com/metrics"
+     }
+    },
+    {
+     "link": {
+      "label": "Transactions",
+      "url": "https://explorer.psyrob.com/txs"
+     }
+    },
+    {
+     "link": {
+      "label": "Blocks",
+      "url": "https://explorer.psyrob.com/blocks"
+     }
+    },
+    {
+     "link": {
+      "label": "Block DAG",
+      "url": "https://explorer.psyrob.com/dag"
+     }
+    },
+    {
+     "h": "Stay safe"
+    },
+    {
+     "bullets": [
+      "Never share your recovery phrase or private key with anyone, including people who say they are support staff.",
+      "PSYROB Suite will never ask for your phrase again after setup.",
+      "Testnet PSY has no value; anyone selling it is a scam.",
+      "Only use the official links in this guide. Check the address bar before connecting a wallet.",
+      "Use a new key for this network. Never reuse a key from another network."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "miners",
+   "title": "For miners",
+   "icon": "mine",
+   "summary": "Mine PSY, register, vouch for NGOs, run a node",
+   "blocks": [
+    {
+     "h": "Mine PSY"
+    },
+    {
+     "p": "Mining uses your CPU with Argon2d (32 MiB of memory per attempt). Every attempt is signed by your wallet, so rewards always go to the account shown on the Mine tab."
+    },
+    {
+     "steps": [
+      "Open the Mine tab and tap the big PSY button.",
+      "Allow notifications so Android keeps the miner running.",
+      "In Settings → Keep mining in the background, turn off battery optimisation (and on Samsung, add the app to Never sleeping apps).",
+      "Pick the thread count in Settings → Mining. On budget phones 2 threads is usually best; more threads only add heat.",
+      "Leave the phone on the charger for long sessions. 'Mine only while charging' protects the battery."
+     ]
+    },
+    {
+     "p": "Finding a block is luck: the Mine tab shows the expected time per block. The Monitoring log explains low hash rates; it deletes old entries by itself to save storage."
+    },
+    {
+     "p": "On a computer, use the official PSYROB miner from the explorer."
+    },
+    {
+     "link": {
+      "label": "How to mine",
+      "url": "https://explorer.psyrob.com/mine"
+     }
+    },
+    {
+     "link": {
+      "label": "Mining stats",
+      "url": "https://explorer.psyrob.com/mining"
+     }
+    },
+    {
+     "h": "Register as a miner"
+    },
+    {
+     "p": "After your first blue block, register your address once. It is free apart from a small network fee, and it is permanent."
+    },
+    {
+     "steps": [
+      "Mine until the Take part tab shows at least one blue block.",
+      "Open Take part → User / miner → step 1 and tap Register as miner.",
+      "Check the details and confirm."
+     ]
+    },
+    {
+     "link": {
+      "label": "Register a miner (explorer)",
+      "url": "https://explorer.psyrob.com/register/miner"
+     }
+    },
+    {
+     "h": "Vouch for NGOs"
+    },
+    {
+     "p": "Vouching says, as a registered miner, that you know an NGO is real. Five vouches from different miners make an NGO attested, so it can stand in the election."
+    },
+    {
+     "bullets": [
+      "You must be a registered miner.",
+      "At least 100 blue blocks mined, across at least 4 different weeks.",
+      "Each vouch locks 1,000 PSY for one year; you can vouch for up to 10 NGOs at a time.",
+      "If a challenge against the NGO succeeds, your bond is burned. Vouch only for NGOs you really know."
+     ]
+    },
+    {
+     "steps": [
+      "Open Take part → step 4. The checklist shows whether you qualify.",
+      "Pick an NGO waiting for vouches and tap Vouch.",
+      "Check the 1,000 PSY bond and confirm."
+     ]
+    },
+    {
+     "link": {
+      "label": "Attestation page",
+      "url": "https://explorer.psyrob.com/attestation"
+     }
+    },
+    {
+     "h": "More for miners"
+    },
+    {
+     "bullets": [
+      "Run a full node to help the network and use your own RPC.",
+      "Check your blue blocks and weeks on your explorer account.",
+      "Miners can be drawn into the finality committee (15 miner seats) and earn committee rewards."
+     ]
+    },
+    {
+     "link": {
+      "label": "Run a node",
+      "url": "https://explorer.psyrob.com/run-a-node"
+     }
+    },
+    {
+     "link": {
+      "label": "Finality committee",
+      "url": "https://explorer.psyrob.com/committee"
+     }
+    },
+    {
+     "link": {
+      "label": "My account",
+      "url": "https://explorer.psyrob.com/account"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ngos",
+   "title": "For NGOs (Non-Governmental Organisations)",
+   "icon": "shield",
+   "summary": "Register, publish, get attested, stand, claim",
+   "blocks": [
+    {
+     "p": "An NGO is a Non-Governmental Organisation: a non-profit such as a charity or community group. One wallet is the NGO. It mines, registers, mints the NGO record, is attested and is elected. Everything can be done in PSYROB Suite: Take part → NGO."
+    },
+    {
+     "note": "The order is: mine → register → publish and mint → attestation → election → rewards and finality."
+    },
+    {
+     "h": "1. Mine at least one blue block"
+    },
+    {
+     "p": "Use the NGO's own wallet. Mining one blue block makes it eligible to register and gives it PSY for fees. There is no airdrop."
+    },
+    {
+     "h": "2. Register the NGO's miner"
+    },
+    {
+     "p": "Register the wallet as the NGO's miner with the NGO's name. One miner address per NGO."
+    },
+    {
+     "bullets": [
+      "Names use letters, digits, spaces and . , & ' ( ) - only, and start with a letter or digit.",
+      "Names that differ only in capitals, punctuation, spaces, 0 for o or 1 for l count as the same name (look-alikes are blocked).",
+      "The name shows as unverified until the NGO is attested."
+     ]
+    },
+    {
+     "link": {
+      "label": "Register NGO miner (explorer)",
+      "url": "https://explorer.psyrob.com/register/ngo"
+     }
+    },
+    {
+     "h": "3. Publish the dossier and mint the record"
+    },
+    {
+     "p": "Put a dossier online (registration certificate, governing body, annual report, funders), for example on your website or IPFS. Then mint the NGO record with the country, legal registration reference, the dossier link and the file's SHA-256 fingerprint. In the app, tap Choose dossier file and the fingerprint is calculated for you. The minting fee is 100 PSY and is burned."
+    },
+    {
+     "p": "You can publish a new dossier version later; the record keeps the new link and fingerprint."
+    },
+    {
+     "link": {
+      "label": "Submit and mint (explorer)",
+      "url": "https://explorer.psyrob.com/ngo-submit"
+     }
+    },
+    {
+     "h": "4. Get attested"
+    },
+    {
+     "p": "Five different registered miners must vouch for the NGO. Use Share NGO address in the app to ask miners you know. After the fifth vouch a 7-day challenge window opens; if no challenge succeeds, the NGO is attested."
+    },
+    {
+     "link": {
+      "label": "Attestation",
+      "url": "https://explorer.psyrob.com/attestation"
+     }
+    },
+    {
+     "h": "5. Stand in the election"
+    },
+    {
+     "p": "When a round is open, tap Stand. There are 100 seats with one-year terms. Users and miners approve candidates with their locked PSY; the most-approved NGOs win."
+    },
+    {
+     "link": {
+      "label": "Election rounds",
+      "url": "https://explorer.psyrob.com/election-rounds"
+     }
+    },
+    {
+     "h": "6. After election"
+    },
+    {
+     "bullets": [
+      "Claim NGO rewards from the reward pool (36% of all PSY goes to elected NGOs) in step 6 of the app.",
+      "Collect any payments owed to the wallet with Collect.",
+      "Take part in finality: 6 of the 21 committee seats are for NGOs.",
+      "Vote for the network's operational roles and on proposals."
+     ]
+    },
+    {
+     "link": {
+      "label": "NGOs",
+      "url": "https://explorer.psyrob.com/ngos"
+     }
+    },
+    {
+     "link": {
+      "label": "Roles",
+      "url": "https://explorer.psyrob.com/roles"
+     }
+    },
+    {
+     "link": {
+      "label": "Finality committee",
+      "url": "https://explorer.psyrob.com/committee"
+     }
+    },
+    {
+     "link": {
+      "label": "Governance",
+      "url": "https://explorer.psyrob.com/governance"
+     }
+    },
+    {
+     "h": "Safety and verification"
+    },
+    {
+     "bullets": [
+      "The wallet is the NGO's identity. If its key is lost nothing can recover or reassign it; the NGO must start again with a new wallet. Keep at least two offline backups.",
+      "Only the person authorised to act for the NGO should register it.",
+      "False dossiers can be challenged; a successful challenge rejects the record and burns the vouchers' bonds."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mpsy",
+   "title": "Mini PSY (M-PSY)",
+   "icon": "phone",
+   "summary": "The Telegram Mini App: sessions, score, claims",
+   "blocks": [
+    {
+     "p": "Mini PSY is a Telegram Mini App where you run daily sessions and claim M-PSY to your PSYROB wallet."
+    },
+    {
+     "note": "Mini PSY is not real CPU mining. It is a pool-backed session system. Real PSY mining is done with PSYROB Suite or the official PSYROB miner from the explorer."
+    },
+    {
+     "link": {
+      "label": "Open the M-PSY bot",
+      "url": "https://t.me/mini_psy_bot"
+     }
+    },
+    {
+     "h": "Set up"
+    },
+    {
+     "steps": [
+      "Open the Mini PSY bot in Telegram and launch the Mini App.",
+      "Register your PSYROB wallet address once (chain 87870). Copy it from Wallet → Receive in this app. This is permanent and cannot be changed later.",
+      "Never share your recovery phrase or private key. The bot only needs your address.",
+      "Optional: join the official Telegram group for the group boost."
+     ]
+    },
+    {
+     "link": {
+      "label": "Official Telegram group",
+      "url": "https://t.me/psyrobnetwork"
+     }
+    },
+    {
+     "h": "Sessions"
+    },
+    {
+     "bullets": [
+      "Start a session on the Miner tab with the big button. A session lasts up to 24 hours (UTC).",
+      "Your rate is the pool's 1x rate times your score, never above 1x.",
+      "Your score comes from network factors (hash rate, block quality, pace, activity) plus boosts (friends, group activity, tasks).",
+      "The score is recalculated every few minutes, also during a session."
+     ]
+    },
+    {
+     "h": "Group boost"
+    },
+    {
+     "p": "Being a member of the official group and sending at least one message there on the previous UTC day gives the boost. It is checked every time a session starts."
+    },
+    {
+     "h": "Claim M-PSY"
+    },
+    {
+     "bullets": [
+      "Tap Claim to mint your earned M-PSY to your registered wallet.",
+      "If the network is slow, the payout finishes by itself. Do not press Claim twice.",
+      "M-PSY shows in this app's Wallet tab (tap Show M-PSY below your tokens if it is hidden)."
+     ]
+    },
+    {
+     "h": "Stats and tasks"
+    },
+    {
+     "bullets": [
+      "Stats shows your history and the transaction hashes of your claims.",
+      "Tasks: follow the official X accounts (@psyrobnetwork and the founders) and request verification for a temporary boost.",
+      "Invite friends: their claimed sessions in the last 7 days raise your score."
+     ]
+    },
+    {
+     "link": {
+      "label": "PSYROB on X",
+      "url": "https://x.com/psyrobnetwork"
+     }
+    },
+    {
+     "h": "Moving M-PSY"
+    },
+    {
+     "p": "Until the one-way mainnet switch is turned on, M-PSY cannot be sent to other wallets. After the switch, 1 M-PSY can be swapped 1:1 for PSY with no fee."
+    },
+    {
+     "note": "Testnet PSY and M-PSY have no real-world value. Wallet loss is permanent. Only use official links."
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "title": "Official links",
+   "icon": "link",
+   "summary": "Website, explorer, Telegram, X, RPC",
+   "blocks": [
+    {
+     "link": {
+      "label": "Website  ·  psyrob.com",
+      "url": "https://psyrob.com"
+     }
+    },
+    {
+     "link": {
+      "label": "Explorer  ·  explorer.psyrob.com",
+      "url": "https://explorer.psyrob.com"
+     }
+    },
+    {
+     "link": {
+      "label": "Telegram group  ·  t.me/psyrobnetwork",
+      "url": "https://t.me/psyrobnetwork"
+     }
+    },
+    {
+     "link": {
+      "label": "M-PSY bot  ·  t.me/mini_psy_bot",
+      "url": "https://t.me/mini_psy_bot"
+     }
+    },
+    {
+     "link": {
+      "label": "X  ·  x.com/psyrobnetwork",
+      "url": "https://x.com/psyrobnetwork"
+     }
+    },
+    {
+     "p": "RPC for other wallets: https://rpc.psyrob.com (chain ID 87870, currency PSY)."
+    },
+    {
+     "note": "Anyone can copy a name or logo. If a link is not on this list, do not connect your wallet to it."
+    }
+   ]
+  }
+ ]
+}
