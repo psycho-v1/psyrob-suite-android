@@ -156,6 +156,27 @@ class Model(val act: MainActivity) {
         tick++
     }
 
+    /** A newer PSYROB Suite on the explorer's download page (null when this build is the latest or not yet checked). */
+    var update by mutableStateOf(UpdateCheck.saved(act))
+    var updateBanner by mutableStateOf(UpdateCheck.showBanner(act))
+    var updateChecking by mutableStateOf(false)
+    /** Asks the explorer which Android version is current; quietly does nothing when offline. force: the user asked. */
+    fun checkUpdate(force: Boolean = false) {
+        if (updateChecking || (!force && !UpdateCheck.due(act))) return
+        updateChecking = true
+        Thread {
+            var err: String? = null
+            try { UpdateCheck.check(act) } catch (e: Exception) { err = e.message ?: e.toString() }
+            act.runOnUiThread {
+                updateChecking = false
+                update = UpdateCheck.saved(act)
+                updateBanner = UpdateCheck.showBanner(act)
+                if (force) act.toast(if (err != null) "Could not reach the explorer: $err" else if (update == null) "PSYROB Suite is up to date." else "PSYROB Suite ${update!!.version} is available.")
+            }
+        }.start()
+    }
+    fun snoozeUpdate() { UpdateCheck.snooze(act); updateBanner = false }
+
     fun fetchStats() {
         Thread { try { val j = JSONObject(Rpc.get(Settings.EXPLORER + "/api/mining")); act.runOnUiThread { netStats = j } } catch (_: Exception) {} }.start()
     }
@@ -226,6 +247,7 @@ class MainActivity : HostActivity() {
         m.applyScreenOn()
         if (m.settings.autoResume() && m.settings.wasMining() && m.api.vault.has() && !MinerService.active()) MinerService.start(this)
         m.fetchStats()
+        m.checkUpdate()
         setContent {
             @Suppress("UNUSED_EXPRESSION") uiMode
             val dark = m.dark()
@@ -242,7 +264,7 @@ class MainActivity : HostActivity() {
 
     override fun onConfigurationChanged(newConfig: Configuration) { super.onConfigurationChanged(newConfig); uiMode = newConfig.uiMode }
     override fun onStart() { super.onStart(); if (::model.isInitialized) model.checkLock() }
-    override fun onResume() { super.onResume(); if (::model.isInitialized) model.changed() }
+    override fun onResume() { super.onResume(); if (::model.isInitialized) { model.changed(); model.checkUpdate() } }
 }
 
 /** The bottom tabs for each setup: wallet only has no Mine tab; the NGO setup calls the Take part tab "NGO". */
@@ -268,6 +290,7 @@ fun App(m: Model) {
 
     Column(Modifier.fillMaxSize().background(p.bg).windowInsetsPadding(WindowInsets.safeDrawing)) {
         if (shell) TopBar(m, s)
+        if (shell && m.updateBanner) m.update?.let { UpdateBanner(m, it) }
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             if (m.locked) LockScreen(m, s)
             else key(route) {
@@ -336,6 +359,26 @@ private fun TopBar(m: Model, s: Snap) {
                 .clickable { m.go("networks") }.padding(horizontal = 12.dp, vertical = 6.dp))
         IconBtn("info", "User guide", { m.go("guide") }, size = 38.dp)
         MiningLamp(m)
+    }
+}
+
+/** The message that a newer PSYROB Suite is on the explorer: download it or be reminded tomorrow. */
+@Composable
+private fun UpdateBanner(m: Model, o: UpdateCheck.Offer) {
+    val p = LocalPsy.current
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).clip(RoundedCornerShape(12.dp)).background(p.accent.copy(alpha = .12f))
+            .border(1.dp, p.accent.copy(alpha = .5f), RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 8.dp),
+    ) {
+        Text("PSYROB Suite ${o.version} is available", color = p.text, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        Text("You have version ${UpdateCheck.plain(com.psyrob.suite.BuildConfig.VERSION_NAME)}. Download the new version from the PSYROB explorer and install it over this one: your wallet and settings stay.",
+            color = p.muted, fontSize = 12.sp, lineHeight = 16.sp)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            LinkBtn("Download", { m.open(o.url) }, icon = "download")
+            LinkBtn("Details", { m.open(UpdateCheck.PAGE) })
+            Spacer(Modifier.weight(1f))
+            LinkBtn("Later", { m.snoozeUpdate() }, color = p.muted)
+        }
     }
 }
 

@@ -118,6 +118,16 @@ fun SettingsScreen(m: Model, s: Snap) {
     PCard {
         CardTitle("About")
         Kv("App", "PSYROB Suite " + com.psyrob.suite.BuildConfig.VERSION_NAME)
+        val up = m.update
+        Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Updates", color = p.muted, fontSize = 14.sp, modifier = Modifier.weight(1f))
+            Text(if (up != null) "Version ${up.version} available" else if (UpdateCheck.lastCheck(m.act) > 0) "Up to date" else "Not checked yet",
+                color = if (up != null) p.accent else p.text, fontSize = 14.sp, fontWeight = if (up != null) FontWeight.Bold else FontWeight.Normal)
+        }
+        Row {
+            if (up != null) LinkBtn("Download ${up.version}", { m.open(up.url) }, icon = "download")
+            LinkBtn(if (m.updateChecking) "Checking…" else "Check for updates", { m.checkUpdate(force = true) }, enabled = !m.updateChecking)
+        }
         Kv("Phone", DeviceTuning.deviceName() + " · " + DeviceTuning.soc())
         Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Coins", color = p.muted, fontSize = 14.sp, modifier = Modifier.weight(1f))
